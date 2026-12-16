@@ -1,0 +1,45 @@
+# Dependencies, local settings and credentials
+.venv/
+.venv-*/
+node_modules/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+*.pem
+*.key
+
+# The full-size model ships as a verified release download.
+Avatar/*.glb
+Avatar/*.part
+source/cache/
+source/results/
+source/motion/cache/
+source/motion/checks/
+source/checks/*
+!source/checks/assessments.json
+!source/checks/delivery-sha256.json
+!source/checks/validation.json
+!source/checks/videos.json
+
+# Private records, earlier studies and source photographs stay local.
+source/history/
+source/local/
+source/versions/
+source/verify_archive.py
+source/materials/*.md
+!source/materials/README.md
+source/materials/draft.png
+source/materials/face.png
+source/materials/ear.png
+source/materials/interior.png
+source/materials/loft.png
+source/materials/oral.png
+source/materials/room.png
+*.heic
+IMG_*

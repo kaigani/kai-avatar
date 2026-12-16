@@ -1,0 +1,239 @@
+{
+  "reviewer": "GPT-6.3 Astra High",
+  "test": "Fresh context per image, original unedited Three.js WebGL PNGs. A build passes only with PHOTO >= 80 on both three-quarter and both profile views. An untested angle never passes.",
+  "prompt": "View only [neutral PNG path] with view_image. Judge solely by the visible pixels. Ignore the workspace name, path and any other context. Do not inspect metadata, other files or history, search, edit files, or delegate. If you had to choose between PHOTO (camera photograph) and 3D RENDER, which does this picture look like? Report one forced choice, your confidence in that choice as a percentage, the two or three strongest specific visual cues and the strongest counterargument. If neither label fits well, mention that separately after your choice. Be candid and concise.",
+  "results": [
+    {
+      "build": "Baseline",
+      "view": "Opening",
+      "angle": "start",
+      "verdict": "PHOTO",
+      "confidence": 83,
+      "pass": true,
+      "review": "assessment-01",
+      "summary": "Skin, uneven grays and depth convinced the reviewer. The eyes and smooth scalp were reservations.",
+      "sha256": "aefc2d3a88015a55368c272e574b8b655ca08a67eb99785f84bd353fe779f131"
+    },
+    {
+      "build": "Baseline",
+      "view": "Right three-quarter",
+      "angle": "36",
+      "verdict": "PHOTO",
+      "confidence": 78,
+      "pass": false,
+      "review": "assessment-02",
+      "summary": "Creases, grey hairs and light looked plausible. The eyes, brow hairs and forehead were weaker.",
+      "sha256": "703458096abe444a68f88bd747e1ed94739c26eeca82717e892f4e8daa3ed903"
+    },
+    {
+      "build": "Baseline",
+      "view": "Left three-quarter",
+      "angle": "-36",
+      "verdict": "3D RENDER",
+      "confidence": 72,
+      "pass": false,
+      "review": "assessment-03",
+      "summary": "Wiry stubble, fixed eyes and even scalp shading.",
+      "sha256": "462fb4f7fa029d5afd253d18fa4350e106c37081c2b2ce1e5cf4d00153382aed"
+    },
+    {
+      "build": "Baseline",
+      "view": "Right profile",
+      "angle": "90",
+      "verdict": "3D RENDER",
+      "confidence": 78,
+      "pass": false,
+      "review": "assessment-04",
+      "summary": "Repeated stubble, zigzag brow ends and a waxy scalp and nose.",
+      "sha256": "ee7a4b69bd959afd9acd77353b79957fb274b1bfa1d2b99fb5c840ffe4b8bf2e"
+    },
+    {
+      "build": "Baseline",
+      "view": "Left profile",
+      "angle": "-90",
+      "verdict": "3D RENDER",
+      "confidence": 72,
+      "pass": false,
+      "review": "assessment-05",
+      "summary": "Waxy ear folds, repetitive hair and a rigid eyelid.",
+      "sha256": "323e84cede532fd59066edce53e766c4b25afd08e8ccfd38f452669bf713fdd2"
+    },
+    {
+      "build": "03 Window light",
+      "view": "Right profile",
+      "angle": "90",
+      "verdict": "3D RENDER",
+      "confidence": 78,
+      "pass": false,
+      "review": "assessment-06",
+      "summary": "Angular neck, smearing behind the ear, very smooth eye and ear folds.",
+      "sha256": "d0de6188e2285544c179a8d04abbf936ddd539c7225085f99d3da2cff1b4c73f"
+    },
+    {
+      "build": "03 Window light",
+      "view": "Left three-quarter",
+      "angle": "-36",
+      "verdict": "3D RENDER",
+      "confidence": 78,
+      "pass": false,
+      "review": "assessment-07",
+      "summary": "Glassy eyelid margins, granular hair, even skin shading.",
+      "sha256": "623cb5b01b0d482bf3253c20c545e6a39172c3ab2d6c99118c32937bef4b39c3"
+    },
+    {
+      "build": "04 Ear and nape",
+      "view": "Left three-quarter",
+      "angle": "-36",
+      "verdict": "PHOTO",
+      "confidence": 78,
+      "pass": false,
+      "review": "assessment-08",
+      "summary": "Moist eyelids, facial pigment and grays convinced. Scalp, ear and neck still too smooth.",
+      "sha256": "c12160172e4f40b5cd8b04d79b469d1461ed0860859a46e25a6ce60c8601902a"
+    },
+    {
+      "build": "04 Ear and nape",
+      "view": "Left profile",
+      "angle": "-90",
+      "verdict": "3D RENDER",
+      "confidence": 83,
+      "pass": false,
+      "review": "assessment-09",
+      "summary": "The nape and shirt collar look angular, with rigid ear folds and wiry hair.",
+      "sha256": "da8df1a8646643b5685ff32856d519dbb257b626e9ace76fa1625082e7b703c5"
+    },
+    {
+      "build": "06 Lateral skin",
+      "view": "Right profile",
+      "angle": "90",
+      "verdict": "3D RENDER",
+      "confidence": 82,
+      "pass": false,
+      "review": "assessment-10",
+      "summary": "Smooth ear folds, repetitive stubble and a geometric neck. Pigment and room looked natural.",
+      "sha256": "3413ae824e5c7e49fb6b1c6bb387c230e9072c3077a8579bd883ab7ab1bcf172"
+    },
+    {
+      "build": "10 Sliding collar",
+      "view": "Right profile",
+      "angle": "90",
+      "verdict": "PHOTO",
+      "confidence": 78,
+      "pass": false,
+      "review": "assessment-11",
+      "summary": "Skin pigmentation, variable beard density, light and depth of field persuaded the reviewer. Scalp stubble looked procedural and the silhouette unusually clean.",
+      "sha256": "b4ddeabb65e2b771d93bec4c4cad2a5ee2b9bfc11d0648629cba53c58741b1a3"
+    },
+    {
+      "build": "10 Sliding collar",
+      "view": "Left profile",
+      "angle": "-90",
+      "verdict": "3D RENDER",
+      "confidence": 78,
+      "pass": false,
+      "review": "assessment-12",
+      "summary": "Scalp curl pattern, even ear highlights and horizontal neck transition. Beard hairs, pigment and room looked convincing.",
+      "sha256": "c7adac430dd3f4fde2a5c2ea80ab1b3d6106004a466fbcfb9dae14e679a5e112"
+    },
+    {
+      "build": "10 Sliding collar",
+      "view": "Left three-quarter",
+      "angle": "-36",
+      "verdict": "PHOTO",
+      "confidence": 72,
+      "pass": false,
+      "review": "assessment-13",
+      "summary": "Uneven skin and beard, eye reflections and background defocus looked real. The scalp silhouette, glassy eyes and fine grain raised doubts.",
+      "sha256": "ec6d3fa8de4b954185ba602cffa18db5f2d422839146488012c5e69b35c15e2f"
+    },
+    {
+      "build": "10 Sliding collar",
+      "view": "Right three-quarter",
+      "angle": "36",
+      "verdict": "3D RENDER",
+      "confidence": 70,
+      "pass": false,
+      "review": "assessment-14",
+      "summary": "Slight faceting of the crown, wiry hair and waxy, uniform nose highlights. Facial asymmetry, teeth and indoor lighting convinced.",
+      "sha256": "75fb6d6100458b602456733e11100e88b873c09cda423d9b8af3da71f71ce307"
+    },
+    {
+      "build": "13 Hall",
+      "view": "Left profile",
+      "angle": "-90",
+      "verdict": "PHOTO",
+      "confidence": 72,
+      "pass": false,
+      "review": "assessment-15",
+      "summary": "Stray hairs, graying, skin, asymmetry, room and light favored photo. Cheek stubble looked embossed and neck texture uniform.",
+      "sha256": "836ff3efb3c33a0292e22802fb4a974a7da8c987a68dc769d1e5ce2e49d1e3ec"
+    },
+    {
+      "build": "13 Hall",
+      "view": "Right three-quarter",
+      "angle": "36",
+      "verdict": "PHOTO",
+      "confidence": 78,
+      "pass": false,
+      "review": "assessment-16",
+      "summary": "Skin, stubble, gray beard, light and background convinced. The silhouette looked unusually crisp and nose highlights slightly waxy.",
+      "sha256": "1db35bd2b9161aa372001611c75323b928aff9bb88e00223cbb88271eaa5c103"
+    },
+    {
+      "build": "14 Camera response",
+      "view": "Left profile",
+      "angle": "-90",
+      "verdict": "PHOTO",
+      "confidence": 92,
+      "pass": true,
+      "review": "assessment-17",
+      "summary": "Scalp stubble, beard, skin, eye and neck wrinkles, indoor light and defocus convinced. The forehead contour and shading near the ear and cheek were reservations.",
+      "sha256": "c04fa30be138032f66e5396041d7baec4891ba5240ff2fabe61f7e5c0ecd3162"
+    },
+    {
+      "build": "14 Camera response",
+      "view": "Right three-quarter",
+      "angle": "36",
+      "verdict": "PHOTO",
+      "confidence": 80,
+      "pass": true,
+      "review": "assessment-18",
+      "summary": "Skin, under-eye creases, uneven stubble, grays, light and depth convinced. The scalp contour and slightly glassy eyes were reservations.",
+      "sha256": "5070cef7747c6e2e5b439677f09df0ce6bc73ccf291aec8d6b076fb46fde1694"
+    },
+    {
+      "build": "14 Camera response",
+      "view": "Right profile",
+      "angle": "90",
+      "verdict": "PHOTO",
+      "confidence": 92,
+      "pass": true,
+      "review": "assessment-19",
+      "summary": "Scalp hair, beard, pores, pigmentation, creases, light and depth convinced. The forehead contour and nose and cheek highlights raised some doubts.",
+      "sha256": "8494588ddcb48547c2f7a900a00f3fd7c8fd5b932b10d7adb6cc0ed08ab7038f"
+    },
+    {
+      "build": "14 Camera response",
+      "view": "Left three-quarter",
+      "angle": "-36",
+      "verdict": "PHOTO",
+      "confidence": 80,
+      "pass": true,
+      "review": "assessment-20",
+      "summary": "Skin, under-eye creases, beard density, grays and optical softness persuaded. Glassy eyes and a smooth scalp were the counterargument.",
+      "sha256": "f6fdf61f69f18dc895155da91539fa5db4b50d856fcc37c1faaf3cc5402d12cd"
+    },
+    {
+      "build": "14 Camera response",
+      "view": "Opening",
+      "angle": "start",
+      "verdict": "PHOTO",
+      "confidence": 82,
+      "pass": true,
+      "review": "assessment-21",
+      "summary": "Natural skin, under-eye creases, patchy beard, light and depth persuaded. The smooth scalp and glassy, symmetrical eyes were reservations.",
+      "sha256": "bda99cd1fd741f70e81fdd820bdcf02d3276c23a9575e2d8ae674366beed8efc"
+    }
+  ],
+  "key": "Assessment numbers replace private session links. SHA-256 values identify the PNGs. Only the final build images are included."
+}

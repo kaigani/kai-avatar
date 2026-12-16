@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#202326">
+<title>Kai · 3D portrait</title>
+<style>
+*{box-sizing:border-box}[hidden]{display:none}body{margin:0;font:14px/1.3 "Segoe UI",system-ui,sans-serif;color:#f8f7f5;background:#232629;overflow:hidden;user-select:none}
+canvas{position:absolute;inset:0;display:block;width:100%;height:100%;background:radial-gradient(ellipse at 45% 39%,#60636a,#34383f 62%,#232629);touch-action:none;cursor:grab;outline:none}
+canvas:active{cursor:grabbing}
+header,footer,.zoom,nav,.tools,.brand{display:flex;align-items:center}
+header,footer{position:fixed;left:0;right:0;justify-content:space-between;pointer-events:none;padding:26px 32px}
+header{top:0;background:linear-gradient(#0002,transparent)}
+canvas[data-bg="2"]{background-color:#47494a;background-image:conic-gradient(#555759 25%,transparent 25% 50%,#555759 50% 75%,transparent 75%);background-size:26px 26px}
+.brand{gap:15px;text-shadow:0 1px 4px #0002}
+h1{margin:0;font-size:25px;font-weight:570;letter-spacing:-1.1px}
+.brand small{font-size:11px;color:#edecea;letter-spacing:1.8px;text-transform:uppercase;padding-left:15px;border-left:1px solid #ffffff50}
+.tools{gap:8px}
+.backdrop{display:flex;align-items:center;position:relative;pointer-events:auto}
+.backdrop svg{width:14px;position:absolute;right:11px;pointer-events:none}
+select{appearance:none;background:transparent;color:inherit;border:0;border-radius:32px;font:inherit;font-size:13px;padding:0 31px 0 14px;height:38px;cursor:pointer}
+select:focus-visible{outline:2px solid #f2d6ae;outline-offset:3px}
+option{background:#202326;color:white}
+#photo{display:flex;align-items:center;justify-content:center;gap:8px;padding:0 14px;font-size:13px}
+#photo svg{width:16px}
+button{pointer-events:auto;appearance:none;border:0;background:none;color:inherit;display:grid;place-content:center;font:inherit;cursor:pointer;border-radius:50px;min-width:38px;min-height:38px;transition:color .17s,background .17s;touch-action:manipulation}
+button:hover{background:#ffffff18}
+button[aria-pressed=true]{background:#f4f3ee;color:#17181b}
+button:focus-visible{outline:2px solid #f2d6ae;outline-offset:3px}
+svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+footer{bottom:0;justify-content:center;gap:10px;padding-bottom:max(28px,env(safe-area-inset-bottom));background:linear-gradient(transparent,#0003)}
+nav,.glass,.zoom{background:#14171bc4;border:1px solid #fff2;box-shadow:0 4px 18px #0001;border-radius:50px;backdrop-filter:blur(15px)}
+nav,.zoom{padding:5px;gap:2px}nav button{padding:0 16px;font-size:13px;font-weight:500;white-space:nowrap}nav button:last-child{padding:0 8px}
+.spacer{height:20px;width:1px;background:#fff2;margin:0 4px}
+#spin[aria-pressed=false] .stop,#spin[aria-pressed=true] .play{display:none}
+#note{position:fixed;bottom:99px;left:50%;transform:translateX(-50%);font-size:12px;letter-spacing:.25px;color:#f1efebd9;white-space:nowrap;transition:opacity .25s;text-shadow:0 1px 5px #000}
+#loading{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;color:#eee}
+#loading:before{content:"";width:22px;height:22px;display:block;margin:0 auto 12px;border-radius:100%;border:2px solid #fff3;border-top-color:#fff;animation:turn 1s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+.short{display:none}
+@media(max-width:800px){
+ nav button{padding:0 10px}
+}
+@media(max-width:710px){
+ header{padding:17px 16px}.brand{gap:10px}h1{font-size:22px}.brand small{padding-left:10px;font-size:9px}
+ footer{padding:12px 5px max(18px,env(safe-area-inset-bottom));gap:5px}
+ nav button{font-size:12px;padding:0 9px;min-height:38px}
+ .zoom{display:none}#note{bottom:79px}nav{gap:0}.tools{gap:5px}
+}
+@media(max-width:575px){
+ .brand small{display:none}#photo span{display:none}#photo{padding:0}
+ .long{display:none}.short{display:inline}
+ nav button{padding:0 8px;min-width:38px}
+ nav button .fraction{font-size:15px}
+}
+@media(max-width:374px){
+ nav button{padding:0 5px;min-width:36px}
+ header{padding:12px 9px}nav button:last-child{padding:0}
+ nav{padding:4px}.spacer{margin:0 2px}
+}
+@media(max-height:540px){#note{display:none}footer{padding-bottom:12px}header{padding:12px 18px}.brand small{display:none}}
+</style>
+</head>
+<body>
+<canvas tabindex="0" aria-label="Interactive 3D portrait of Kai. Drag to orbit, use the wheel to zoom, or use the arrow keys and plus or minus. Home resets the camera."></canvas>
+<div id="loading" role="status">Loading portrait…</div>
+<header>
+<div class="brand"><h1>Kai</h1><small>3D portrait</small></div>
+<div class="tools">
+<label class="backdrop glass">
+<select id="background" title="Background" aria-label="Background">
+<option value="0">Room</option><option value="1">Studio</option><option value="2">Transparent</option>
+</select><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+</label>
+<button id="photo" class="glass" title="Save this view as PNG" aria-label="Save this view as PNG"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>Save PNG</span></button>
+<button id="expand" class="glass" title="Toggle fullscreen" aria-label="Toggle fullscreen"><svg viewBox="0 0 24 24"><path d="M8 4H4v4M16 4h4v4M4 16v4h4M16 20h4v-4"/></svg></button>
+</div>
+</header>
+<div id="note">Drag to rotate &nbsp; · &nbsp; Scroll to zoom</div>
+<footer>
+<nav aria-label="Camera angles">
+<button data-angle="2" aria-pressed="true">Front</button>
+<button data-angle="-36" aria-pressed="false" aria-label="Three-quarter facing left" title="Three-quarter facing left"><span class="long">¾ Left</span><span class="short fraction">‹ ¾</span></button>
+<button data-angle="36" aria-pressed="false" aria-label="Three-quarter facing right" title="Three-quarter facing right"><span class="long">¾ Right</span><span class="short fraction">¾ ›</span></button>
+<button data-angle="-90" aria-pressed="false" aria-label="Profile facing left" title="Profile facing left"><span class="long">Left profile</span><span class="short">‹ Side</span></button>
+<button data-angle="90" aria-pressed="false" aria-label="Profile facing right" title="Profile facing right"><span class="long">Right profile</span><span class="short">Side ›</span></button>
+<button data-angle="180" aria-pressed="false">Back</button>
+<span class="spacer"></span>
+<button id="spin" aria-pressed="false" title="Turntable" aria-label="Toggle turntable"><svg class="play" viewBox="0 0 24 24"><path d="M15 4c4 .7 7 2.6 7 4.9 0 3-4.5 5.2-10 5.2S2 11.9 2 8.9C2 6.6 5 4.7 9 4M8 10l4 4-4 4"/></svg><svg class="stop" viewBox="0 0 24 24"><path d="M9 6v12m6-12v12" stroke-width="3"/></svg></button>
+</nav>
+<div class="zoom">
+<button id="out" title="Zoom out" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+<button id="in" title="Zoom in" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+</div>
+</footer>
+<script type="application/octet-stream" id="bytes">MODEL_DATA</script>
+<script>/*script*/</script>
+</body></html>

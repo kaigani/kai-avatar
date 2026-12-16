@@ -1,0 +1,102 @@
+{
+  "turn": {
+    "file": "Avatar/Kai left to right.mp4",
+    "sha256": "d5778f560155300af5ea121764a1f51251549c4ef083aa5f83340705cafac3e1",
+    "model": "2e4c2b3794c302a3ca43de33151128b9cc99bf2fca7748989371aee66f8851eb",
+    "bytes": 12560707,
+    "fps": 60,
+    "duration": 5.2,
+    "frames": 312,
+    "codec": "h264",
+    "size": [
+      1440,
+      1920
+    ],
+    "format": "yuv420p",
+    "color": "bt709",
+    "streams": 1,
+    "fastStart": true,
+    "originalFilesUnchanged": true,
+    "maxTimingErrorMs": 0.000333,
+    "maxBackgroundDelta": 0.16854,
+    "minTurnDelta": 0.67979,
+    "maxTurnDelta": 4.05263,
+    "views": {
+      "-90": {
+        "frame": 0,
+        "correlation": 0.96812,
+        "opposite": 0.53582
+      },
+      "-36": {
+        "frame": 87,
+        "correlation": 0.96307,
+        "opposite": 0.47867
+      },
+      "0": {
+        "frame": 156,
+        "correlation": 0.91872
+      },
+      "36": {
+        "frame": 209,
+        "correlation": 0.95348,
+        "opposite": 0.52676
+      },
+      "90": {
+        "frame": 311,
+        "correlation": 0.96276,
+        "opposite": 0.54084
+      }
+    },
+    "delivered": true
+  },
+  "study": {
+    "file": "Avatar/Views/Continuous turn.mp4",
+    "sha256": "0710e7d3e830b6f98fe6b1c4c3822831511de7f328f295aed442de7502dfa11e",
+    "model": "2e4c2b3794c302a3ca43de33151128b9cc99bf2fca7748989371aee66f8851eb",
+    "bytes": 11908290,
+    "fps": 60,
+    "duration": 5.2,
+    "frames": 312,
+    "codec": "h264",
+    "size": [
+      1440,
+      1920
+    ],
+    "format": "yuv420p",
+    "color": "bt709",
+    "streams": 1,
+    "fastStart": true,
+    "originalFilesUnchanged": true,
+    "maxTimingErrorMs": 0.000333,
+    "maxBackgroundDelta": 0.16854,
+    "minTurnDelta": 0.4958,
+    "maxTurnDelta": 2.54002,
+    "views": {
+      "-90": {
+        "frame": 0,
+        "correlation": 0.99926,
+        "opposite": 0.64848
+      },
+      "-36": {
+        "frame": 108,
+        "correlation": 0.99891,
+        "opposite": 0.53618
+      },
+      "0": {
+        "frame": 156,
+        "correlation": 0.97464
+      },
+      "36": {
+        "frame": 203,
+        "correlation": 0.99881,
+        "opposite": 0.5233
+      },
+      "90": {
+        "frame": 311,
+        "correlation": 0.99874,
+        "opposite": 0.55128
+      }
+    },
+    "delivered": true
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "kai-avatar",
+  "version": "1.0.0",
+  "description": "Build and test the offline Three.js portrait of Kai.",
+  "scripts": {
+    "build": "python build.py --test && node pack.mjs --test",
+    "test": "python -m unittest test_review test_release && python verify_review.py && python test.py",
+    "test:views": "python check_views.py",
+    "test:build": "python test.py --test && python check_views.py --test"
+  },
+  "dependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "esbuild": "^0.28.2",
+    "gltf-validator": "^2.0.0-dev.3.10",
+    "meshoptimizer": "^1.3.0",
+    "three": "^0.187.0"
+  },
+  "private": true
+}

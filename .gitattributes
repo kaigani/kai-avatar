@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.glb binary
+*.jpg binary
+*.png binary
+*.mp4 binary
+# The offline bundle must retain the exact bytes of the reviewed release.
+Avatar/Kai.html binary linguist-generated
+source/materials/*.png linguist-generated
+source/package-lock.json linguist-generated
+*.webp binary
