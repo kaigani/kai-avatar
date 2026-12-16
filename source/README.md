@@ -25,6 +25,10 @@ python -m pip install -r source/requirements.txt
 npm --prefix source ci
 ```
 
+## Publish the viewer
+
+The [Pages workflow](../.github/workflows/pages.yml) copies `Avatar/Kai.html` to `index.html` at [kaigani.com/kai-avatar/](https://kaigani.com/kai-avatar/). It publishes only that file. Updating the viewer or the workflow on `main` redeploys the site. To republish the same build, run [Publish Kai Avatar to GitHub Pages](https://github.com/kaigani/kai-avatar/actions/workflows/pages.yml) on `main` in GitHub Actions.
+
 ## Check a download
 
 ```sh

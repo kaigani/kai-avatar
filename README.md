@@ -1,8 +1,8 @@
 # Kai Avatar
 
-A 3D portrait of Kai in Three.js. Rotate the head, change the background and save a transparent PNG from a single offline HTML file.
+A 3D portrait of Kai in Three.js. Rotate the head, change the background and save a transparent PNG online or offline.
 
-[**Download the viewer**](https://github.com/kaigani/kai-avatar/releases/download/v1.0.0/Kai.html) · [Full GLB](https://github.com/kaigani/kai-avatar/releases/download/v1.0.0/Kai.glb) · [Head turn video](https://github.com/kaigani/kai-avatar/releases/download/v1.0.0/Kai-turn.mp4) · [Complete portrait pack](https://github.com/kaigani/kai-avatar/releases/download/v1.0.0/Kai-Avatar.zip)
+[**Open the 3D portrait**](https://kaigani.com/kai-avatar/) · [Download the viewer](https://github.com/kaigani/kai-avatar/releases/download/v1.0.0/Kai.html) · [Full GLB](https://github.com/kaigani/kai-avatar/releases/download/v1.0.0/Kai.glb) · [Head turn video](https://github.com/kaigani/kai-avatar/releases/download/v1.0.0/Kai-turn.mp4) · [Complete portrait pack](https://github.com/kaigani/kai-avatar/releases/download/v1.0.0/Kai-Avatar.zip)
 
 <p align="center">
   <a href="Avatar/Views/Profile%20facing%20right.png"><img src="Avatar/Views/Profile%20facing%20right.png" width="32%" alt="Kai’s right-facing profile rendered in Three.js"></a>
@@ -14,7 +14,7 @@ The outer images are direct exports from the viewer. The center preview comes fr
 
 ## Explore the portrait
 
-Download **Kai.html** and open it in a WebGL 2 browser such as desktop Chrome. If you cloned the repo, open `Avatar/Kai.html`. The 43 MB file includes the mesh, textures, shaders and Three.js. You can disconnect from the internet and open it directly from disk.
+[Open the viewer on GitHub Pages](https://kaigani.com/kai-avatar/) in a WebGL 2 browser such as desktop Chrome. The 43 MB file includes the mesh, textures, shaders and Three.js, so the first load can take a moment. For offline use, download **Kai.html** or open `Avatar/Kai.html` from a clone.
 
 - Drag to turn or tilt the head. Scroll, pinch or press **+** and **−** to zoom.
 - Pick a preset, use the arrow keys or start the turntable. Left and right describe where the face points on screen. **Home** or a double-click resets the view.
